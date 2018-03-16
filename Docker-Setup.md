@@ -4,6 +4,21 @@
 * Adding instances using AWS GUI in service
 * Adding instances using traffic load
 * Sidekiq setup using Elasti Cache
+## Docker commands
+* Check whether docker is installed
+```
+docker --version
+```
+### Related to Dockerhub
+* Login to docker hub.
+```
+docker login
+```
+* Build Docker image
+```
+docker run -p 3000:3000 shaunakdas2020/latest
+```
+> Using username and image name
 ## Files to be added for docker initialization
 * Dockerfile
 ```
