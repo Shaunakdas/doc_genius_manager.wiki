@@ -1,2 +1,8 @@
 ### Why ALB?
-* Amazon ECS helps in getting up multiple ec2 instances as well as multiple containers
+* Amazon ECS helps in getting up multiple ec2 instances as well as multiple containers. Each time a new container or instance is created(using a separate task) under same service, a new ec2 instance is created and hence new IP is provided. So, ALB helps in equally assign all requests and maintain same IP( actually CNAME).
+## Terminologies
+### Load Balancing
+* Application Load Balancer: Internet facing service which can route requests coming for multiple different services to each one of them based on its Url. Lets say mobile wants to access `mobile.url.com` and web wants to access `web.url.com`. Now both of these urls can be setup to forward CNAME to DNS of ALB and then based on these urls, ALB will decide which service to forward to.
+* ALB Listener: For Internet facing ALB, there can be 2 options for Listeners - HTTP(80) and HTTPS(443). While adding listener, default target group is needed (which will be used if no rule matches provided rules)
+* ALB Listener Rule: To configure host-based routing, choose Host and type the hostname (for example, *.example.com).To configure path-based routing, choose Path and type the path pattern (for example, /img/*). For Forward to, choose a target group.
+* Target Groups: 
