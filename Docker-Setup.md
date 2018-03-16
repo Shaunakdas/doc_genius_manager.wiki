@@ -1,3 +1,9 @@
+## Questions regarding ecs.
+* Why is ALB needed?
+* Updating Docker image on Amazon ECR. Restart Task and Service after image update.
+* Adding instances using AWS GUI in service
+* Adding instances using traffic load
+* Sidekiq setup using Elasti Cache
 ## Files to be added for docker initialization
 * Dockerfile
 ```
