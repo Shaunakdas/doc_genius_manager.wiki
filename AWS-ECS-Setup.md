@@ -4,5 +4,5 @@
 ### Load Balancing
 * Application Load Balancer: Internet facing service which can route requests coming for multiple different services to each one of them based on its Url. Lets say mobile wants to access `mobile.url.com` and web wants to access `web.url.com`. Now both of these urls can be setup to forward CNAME to DNS of ALB and then based on these urls, ALB will decide which service to forward to.
 * ALB Listener: For Internet facing ALB, there can be 2 options for Listeners - HTTP(80) and HTTPS(443). While adding listener, default target group is needed (which will be used if no rule matches provided rules)
-* ALB Listener Rule: To configure host-based routing, choose Host and type the hostname (for example, *.example.com).To configure path-based routing, choose Path and type the path pattern (for example, /img/*). For Forward to, choose a target group.
-* Target Groups: 
+* ALB Listener Rule: To configure host-based routing, choose Host and type the hostname (for example, \*.example.com). To configure path-based routing, choose Path and type the path pattern (for example, /img/\*). For Forward to, choose a target group.
+* Target Groups: Each target group is used to route requests to one or more registered targets. We can route request to any target group to Instance or IP.
