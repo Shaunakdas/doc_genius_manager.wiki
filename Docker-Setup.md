@@ -1,5 +1,6 @@
 ## Questions regarding ecs.
 * Why is ALB needed?
+> Each time a new container or instance is created(using a separate task) under same service, a new ec2 instance is created and hence new IP is provided. So, ALB helps in equally assign all requests and maintain same IP( actually CNAME).
 * Updating Docker image on Amazon ECR. Restart Task and Service after image update.
 * Adding instances using AWS GUI in service
 * Adding instances using traffic load
