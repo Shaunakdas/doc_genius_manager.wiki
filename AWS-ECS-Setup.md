@@ -10,3 +10,18 @@
 * To configure host-based routing, choose Host and type the hostname (for example, \*.example.com). To configure path-based routing, choose Path and type the path pattern (for example, /img/\*). For Forward to, choose a target group.
 #### Target Groups
 * Each target group is used to route requests to one or more registered targets. We can route request to any target group to Instance or IP.
+### Elastic Container Service(ECS)
+![ECS Helper Diagram](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/images/overview-fargate.png)
+#### Cost: 
+* Under this service, you only pay for EC2 instances used.
+#### Repository
+* Using `Dockerfile` images can be pushed to ECS repositories
+#### Task Definition
+* Using Repository images, 
+#### Cluster
+* **Using ECS cli** `ecs-cli` can be used to create a cluster and start services and tasks in that cluster with just 1 command with `docker-compose.yml` file.
+* **Using GUI** A cluster can be created by specifying Security Group, VPC and Keypair. 
+* Every cluster has 1 or more EC2 instances which are fixed/provided at the creation of cluster.  ECSInstance can be seen in EC2 list. 
+> Never delete ECS Instance by hand, then that cluster becomes useless. Only delete ECS Instance from Cluster.
+#### Service
+* Used to define 
