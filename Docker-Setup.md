@@ -16,9 +16,31 @@ docker login
 ```
 * Build Docker image
 ```
-docker run -p 3000:3000 shaunakdas2020/latest
+docker build -t friendlyhello .
 ```
-> Using username and image name
+* Run Docker Image
+```
+docker run -p 3000:3000 friendlyhello
+```
+
+### Related to AWS EC2 Container System
+* Get Login command
+```
+aws ecr get-login --no-include-email --region us-east-2
+```
+* Login to docker hub using terminal output in last step
+* Build Docker image
+```
+docker build -t connecpath-admin .
+```
+* Tag Docker Image
+```
+docker tag connecpath-admin:latest 536335609904.dkr.ecr.us-east-2.amazonaws.com/connecpath-admin:latest
+```
+* Push Docker Image to AWS ECR
+```
+docker push 536335609904.dkr.ecr.us-east-2.amazonaws.com/connecpath-admin:latest
+```
 ## Files to be added for docker initialization
 * Dockerfile
 ```
