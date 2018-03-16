@@ -17,11 +17,13 @@
 #### Repository
 * Using `Dockerfile` images can be pushed to ECS repositories
 #### Task Definition
-* Using Repository images, 
+* The task definition is a text file, in JSON format, that describes one or more containers, up to a maximum of ten, that form your application. It can be thought of as a blueprint for your application. 
 #### Cluster
 * **Using ECS cli** `ecs-cli` can be used to create a cluster and start services and tasks in that cluster with just 1 command with `docker-compose.yml` file.
 * **Using GUI** A cluster can be created by specifying Security Group, VPC and Keypair. 
 * Every cluster has 1 or more EC2 instances which are fixed/provided at the creation of cluster.  ECSInstance can be seen in EC2 list. 
 > Never delete ECS Instance by hand, then that cluster becomes useless. Only delete ECS Instance from Cluster.
+#### Task
+* A task is the instantiation of a task definition within a cluster. After you have created a task definition for your application within Amazon ECS, you can specify the number of tasks that will run on your cluster.
 #### Service
-* Used to define 
+* Used to define Task in 1 cluster.
