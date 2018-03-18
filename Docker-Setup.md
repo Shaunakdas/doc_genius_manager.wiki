@@ -88,6 +88,41 @@ CMD ["rails", "server", "-b", "0.0.0.0"]
 log/*
 tmp/*
 ```
+* docker-compose.yml : once an image is pushed to AWS ECR using above commands. Use the url to finish the compose file here. 
+```
+version: '2'
+
+services:
+  web:
+    build: .
+    command: bundle exec puma -C config/puma.rb
+    image: '536335609904.dkr.ecr.us-east-2.amazonaws.com/connecpath-admin' 
+    ports:
+      - 80:3000
+    environment:
+      - chatbot_host=http://chatconnecpath.tk/
+      - notification_host=http://notificationconnecpath.tk/
+      - manager_host=http://managerconnecpath.tk/
+      - SECRET_KEY_BASE=0ff4c99a2dede340ee89a19296d6daf731e5624e8c1566c00e8242a59ef6ce20588a762f037da53620aaac50a15e8c24ad7f5edcc273f02035b365af54224c71
+      - ELASTICSEARCH_URL=https://search-connecpath-local-rjb5cihhxyqjuyvqbw7kbm6o3q.us-east-2.es.amazonaws.com
+      - RAILS_ENV=production
+  sidekiq:
+    image: '536335609904.dkr.ecr.us-east-2.amazonaws.com/connecpath-admin'
+    command: bundle exec sidekiq -C /usr/src/app/config/sidekiq.yml
+```
+### Setting up multiple services within one container
+* First configure the cluster to be used with ecs-cli
+```
+ecs-cli configure  --region us-east-2 --cluster admin-trial
+```
+* Set the VPCs, security groups and subnets using this command. use t2.small to have enough memory to atleast change the container
+```
+ecs-cli up --keypair discourse_retrial --capability-iam --size 1 --instance-type t2.small --vpc vpc-69aafc00 --security-group sg-4402dd2c --subnets subnet-dfcaaaa4   --force
+```
+* To start the task directly
+```
+ecs-cli compose up
+```
 ### Links used to build this
 * [Dockerfile](https://www.engineyard.com/blog/using-docker-for-rails) reference for Rails
 * [docker-compose](https://nickjanetakis.com/blog/dockerize-a-rails-5-postgres-redis-sidekiq-action-cable-app-with-docker-compose) reference for rails
