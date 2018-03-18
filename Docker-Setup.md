@@ -17,7 +17,7 @@ docker ps
 * Run command inside docker container
 ```
 docker exec -it <Container_id>  /bin/bash
-``
+```
 * Check Rails logs
 ```
 tail -n 100 -F log/production.log
