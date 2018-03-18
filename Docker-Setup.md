@@ -10,6 +10,19 @@
 ```
 docker --version
 ```
+* Check how many container instances are active
+```
+docker ps
+```
+* Run command inside docker container
+```
+docker exec -it <Container_id>  /bin/bash
+``
+* Check Rails logs
+```
+tail -n 100 -F log/production.log
+```
+
 ### Related to Dockerhub
 * Login to docker hub.
 ```
