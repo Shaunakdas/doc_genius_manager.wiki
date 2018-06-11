@@ -30,3 +30,4 @@ aws ecs update-service --cluster microservice-prod-staging  --service admin-stag
 * Add webhook `http://18.188.243.18:8080/github-webhook/` in github repo settings *New Webhook*
 ### Setting up github for Jenkins build trigger on every push on specific branch
 * Add webhook `http://connecpath:connecpath@18.188.243.18:8080/job/<job_url>/build` in github repo settings *New Webhook*
+* Select `GitHub hook trigger for GITScm polling`
