@@ -40,7 +40,7 @@ docker run -p 3000:3000 friendlyhello
 ### Related to AWS EC2 Container System
 * Get Login command
 ```
-aws ecr get-login --no-include-email --region us-east-2
+$(aws2 ecr get-login --no-include-email --region ap-south-1)
 ```
 * Login to docker hub using terminal output in last step
 * Build Docker image
